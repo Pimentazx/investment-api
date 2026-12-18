@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: investment-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: investment_user
+      POSTGRES_PASSWORD: investment_password
+      POSTGRES_DB: investment_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - investment_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U investment_user -d investment_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  investment_data:
